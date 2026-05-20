@@ -1,0 +1,198 @@
+/* Cosmic Dark Theme Design System */
+
+:root {
+  --bg-cosmic: #030508;
+  --bg-panel: #0a0f16;
+  --bg-input: #101724;
+  --border-color: #172436;
+  --border-color-active: #2b3d57;
+  
+  /* Telemetry Neon Accents */
+  --neon-cyan: #00f0ff;
+  --neon-cyan-glow: rgba(0, 240, 255, 0.18);
+  --neon-green: #39ff14;
+  --neon-green-glow: rgba(57, 255, 20, 0.18);
+  --neon-orange: #ff6c00;
+  --neon-orange-glow: rgba(255, 108, 0, 0.18);
+  --neon-purple: #bd00ff;
+  --neon-purple-glow: rgba(189, 0, 255, 0.18);
+  
+  --text-primary: #FAF9F6;
+  --text-muted: #627b99;
+  
+  --font-mono: 'Fira Code', monospace;
+  --font-sans: 'Inter', sans-serif;
+  
+  --transition-normal: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reset base styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-cosmic);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  user-select: none;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-cosmic);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Monospace Numbers Alignment */
+.mono-text {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* High-Density Dashboard Card Containers */
+.dashboard-card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: var(--transition-normal);
+}
+
+.dashboard-card:hover {
+  border-color: var(--border-color-active);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.card-header {
+  background-color: rgba(23, 36, 54, 0.35);
+  border-bottom: 1px solid var(--border-color);
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Pulsing indicators */
+@keyframes pulse-cyan {
+  0% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(0, 240, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0); }
+}
+
+.pulse-indicator-cyan {
+  width: 6px;
+  height: 6px;
+  background-color: var(--neon-cyan);
+  border-radius: 50%;
+  animation: pulse-cyan 2s infinite;
+}
+
+@keyframes pulse-green {
+  0% { box-shadow: 0 0 0 0 rgba(57, 255, 20, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(57, 255, 20, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(57, 255, 20, 0); }
+}
+
+.pulse-indicator-green {
+  width: 6px;
+  height: 6px;
+  background-color: var(--neon-green);
+  border-radius: 50%;
+  animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-orange {
+  0% { box-shadow: 0 0 0 0 rgba(255, 108, 0, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(255, 108, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 108, 0, 0); }
+}
+
+.pulse-indicator-orange {
+  width: 6px;
+  height: 6px;
+  background-color: var(--neon-orange);
+  border-radius: 50%;
+  animation: pulse-orange 2s infinite;
+}
+
+/* Custom digital readout meters */
+.digital-gauge {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  padding: 10px 14px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.digital-gauge-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+}
+
+.digital-gauge-value {
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.digital-gauge-unit {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* Micro-flashes when data changes */
+@keyframes flash-cyan {
+  0% { border-color: var(--neon-cyan); box-shadow: inset 0 0 10px var(--neon-cyan-glow); }
+  100% { border-color: var(--border-color); box-shadow: none; }
+}
+
+.flash-trigger-cyan {
+  animation: flash-cyan 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes flash-orange {
+  0% { border-color: var(--neon-orange); box-shadow: inset 0 0 10px var(--neon-orange-glow); }
+  100% { border-color: var(--border-color); box-shadow: none; }
+}
+
+.flash-trigger-orange {
+  animation: flash-orange 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
